@@ -137,3 +137,9 @@ input[aria-invalid=true]{border-color:#b10f1c!important}
 .or h3{font:inherit}.av li a{text-underline-offset:3px}
 .vent img,.foto img{height:auto}#panel header .lnk{flex:none}
 @media(min-width:900px){.foto2 img{height:calc(100vh - 132px)}}
+/* franja de estreno */
+.pronto{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;justify-content:center;min-height:42px;padding:4px 14px;background:var(--b);color:#fff;font:700 21px/1.2 var(--oleo);text-align:center}.pronto b{color:var(--a)}
+.creditos .idea{font:700 27px/1.2 var(--oleo);color:var(--a)}
+@media(min-width:900px){#filtro{height:calc(100vh - 118px)}.frente{width:min(100%,calc((100vh - 262px)*.72))}}
+.placa{flex:none;white-space:nowrap}header{gap:12px}
+@media(min-width:900px){.tabl label{height:clamp(30px,11.6cqw,64px)}.tabl .lin{font-size:clamp(26px,10.2cqw,56px);line-height:clamp(27px,11.1cqw,61px)}}
