@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es-BO"><head><meta charset="utf-8"><title>Esquina Bajo</title><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--cel:#a9dcf5;--cel2:#d8f0fb;--tin:#14246e;--ama:#ffcf1a;--roj:#d9202c;--ver:#1c7a4c;--azu:#2347b5}
+*{box-sizing:border-box;min-width:0}html{background:var(--cel);color-scheme:light;scroll-padding-top:70px}
+body{margin:0;color:var(--tin);font:500 17px/1.45 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:start}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+:focus-visible{outline:3px solid var(--tin);outline-offset:3px}
+/* letrero */
+.tabla{background:var(--ama);color:var(--tin);border-radius:6px;padding:10px 0;display:block;width:100%;overflow:hidden}
+.tabla>*{display:block;padding:.05em 14px 0;position:relative}
+.lin{display:inline-block;font-weight:900;line-height:.96;vertical-align:top;white-space:nowrap;transform-origin:0 50%;text-transform:uppercase;transition:font-stretch .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}
+.t-roj{background:var(--roj);color:#fff}.t-azu{background:var(--azu);color:#fff}.t-ver{background:var(--ver);color:#fff}.t-bla{background:#fff}
+/* barra */
+header{position:sticky;top:0;z-index:10;background:var(--cel);display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 16px}
+.marca{font-weight:900;font-size:23px;font-stretch:88%;letter-spacing:-.01em;height:44px}
+.ped{background:var(--tin);color:#fff;border-radius:6px;height:44px;padding:0 16px;font-weight:700}
+/* catálogo */
+#filtro{padding:0 12px}
+#filtro .tabla{padding:12px 0 6px}
+#filtro label{padding:8px 16px 2px}#filtro label+label{border-top:3px solid var(--tin)}
+#filtro .lin{font-size:clamp(50px,16.4vw,76px)}
+#filtro select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#filtro option{color:#000;font-size:16px}
+#filtro label:focus-within{outline:4px solid var(--tin);outline-offset:-4px}
+#filtro label:hover .lin{color:var(--roj)}
+.ayuda{padding:12px 4px 20px;display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.ayuda button,.lnk{text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:24px}
+.pr{display:block;width:100%;position:relative;margin-bottom:34px;color:inherit}
+.pr canvas,.foto canvas{display:block;width:100%;aspect-ratio:4/5;background:#8fc6e2;object-fit:cover}
+.pr .tabla{position:relative;margin:-46px 12px 0;width:auto;z-index:1;padding:8px 0}
+.pr .lin{font-size:44px}
+.inf{display:flex;justify-content:space-between;padding:10px 16px 0;gap:12px}
+.inf b{font-size:20px;font-weight:800;white-space:nowrap}
+.tl span{margin-left:10px;font-weight:700}.tl .no{opacity:.62;text-decoration:line-through;font-weight:500}
+.nada{background:var(--cel2);padding:28px 20px;margin:0 12px 40px;border-radius:6px}
+/* ficha */
+.fi{display:block;padding-bottom:100px}.fi .foto{position:relative}
+.fi .dat{padding:0 16px}.fi .tabla{margin:-60px 0 20px;position:relative}.fi .tabla .lin{font-size:clamp(54px,17vw,84px)}
+.fi .pre{font-size:34px;font-weight:900;line-height:1.1}.fi .dat>p{max-width:44ch;margin-top:8px}
+fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:800;padding:0;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ops span{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;background:var(--cel2);border-radius:6px;font-weight:700}
+.ops i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1.5px var(--tin)}
+.ops input:checked+span{background:var(--tin);color:#fff}.ops input:checked+span i{box-shadow:0 0 0 2px #fff}
+.ops input:focus-visible+span{outline:3px solid var(--tin);outline-offset:3px}
+.ops input:disabled+span{background:none;box-shadow:inset 0 0 0 1.5px #14246e66;text-decoration:line-through;font-weight:500;cursor:not-allowed}
+.quedan{min-height:26px;margin-top:12px;font-weight:600}
+.btn{display:flex;justify-content:center;align-items:center;width:100%;min-height:58px;padding:0 22px;border-radius:6px;background:var(--roj);color:#fff;font-weight:800;font-size:19px}
+.btn:disabled{background:#14246e2e;color:var(--tin)}.btn.sec{background:var(--tin)}
+.pie{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:var(--cel);z-index:5}
+/* pedido */
+dialog{border:0;padding:0;color:inherit;background:#fff;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto}
+dialog::backdrop{background:#14246e99}.dl{padding:18px 20px 28px;display:flex;flex-direction:column;min-height:100%}
+.dl h2{font-size:32px;font-weight:900;font-stretch:80%}.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-top:1.5px solid #14246e2e;align-items:center}
+.it canvas{width:72px;height:90px;object-fit:cover;background:var(--cel2)}
+.pasos{display:flex;align-items:center;gap:4px}.pasos button{width:44px;height:44px;background:var(--cel2);border-radius:6px;text-align:center;font-weight:800;font-size:20px}.pasos button:disabled{opacity:.4;cursor:not-allowed}
+.pasos b{min-width:30px;text-align:center}
+.dl input[type=text]{width:100%;height:52px;border:2px solid var(--tin);border-radius:6px;padding:0 14px;margin-top:6px;background:#fff}
+.dl label.cam{font-weight:700;display:block;margin-top:14px}.tot{display:flex;justify-content:space-between;font-size:24px;font-weight:900;border-top:3px solid var(--tin);padding:14px 0;margin-top:18px}
+.msj{white-space:pre-wrap;background:#dcf8c6;color:#10241a;padding:14px 16px;border-radius:12px 12px 2px 12px;margin:14px 0;font-size:16px}
+.nota{font-size:15px;margin-top:10px}
+footer{background:var(--tin);color:#fff;padding:36px 20px 40px;display:grid;gap:8px}footer .g{font-weight:900;font-size:40px;font-stretch:80%;line-height:1}
+/* panel */
+#panel{background:#fff;min-height:100vh}#panel header{background:var(--tin);color:#fff}
+.pan{max-width:1240px;margin:0 auto;padding:22px 16px 60px;display:grid;gap:40px}
+.pan h1{font-size:34px;font-weight:900;font-stretch:84%;line-height:1.05}.pan h2{font-size:24px;font-weight:900;font-stretch:88%;margin-bottom:12px}
+.or{border:2px solid var(--tin);border-radius:6px;padding:16px;margin-bottom:12px}.or.ok{border-color:#14246e40}
+.or .a{display:flex;justify-content:space-between;gap:12px;font-size:19px;font-weight:800}.or ul{margin:8px 0 14px}.or .bs{display:flex;gap:10px;flex-wrap:wrap}
+.or .btn{min-height:48px;width:auto;font-size:17px;flex:1 1 auto}.or .btn.ot{background:var(--cel2);color:var(--tin)}
+.est{font-weight:700;color:var(--ver)}.err{color:#b10f1c;font-weight:700;margin:0 0 12px}
+.av li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;background:#fff1b8;margin-bottom:6px;border-radius:6px}.av b.cero{color:#b10f1c}
+.ven li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:12px}.ven i{grid-column:1/-1;height:12px;background:var(--cel2)}.ven i::before{content:"";display:block;height:100%;width:var(--v);background:var(--azu)}
+.sel{height:50px;border:2px solid var(--tin);border-radius:6px;padding:0 12px;width:100%;max-width:380px;background:#fff;font-weight:700}
+.mat{border-collapse:collapse;margin-top:14px;width:100%}.mat th{text-align:left;font-weight:800;padding:8px 6px}.mat td{padding:6px 6px}.mat .pasos button{width:44px}
+.mx{overflow-x:auto}.mat tr+tr{border-top:1.5px solid #14246e22}.bajo .pasos b{background:var(--ama);border-radius:4px}.cero .pasos b{background:var(--roj);color:#fff;border-radius:4px}
+@media(max-width:560px){.mat thead{display:none}.mat tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0}.mat th{grid-column:1/-1}.mat td{display:flex;align-items:center;justify-content:space-between;gap:6px}.mat td::before{content:attr(data-t);font-weight:700}.mat .pasos button{width:44px}.mat .pasos b{min-width:26px}}
+@media(min-width:900px){
+ header{padding:0 28px;height:72px}.marca{font-size:28px}
+ #cat{display:grid;grid-template-columns:minmax(380px,36vw) 1fr;gap:28px;padding:0 28px}
+ #filtro{padding:0;position:sticky;top:72px;align-self:start}#filtro .lin{font-size:clamp(70px,7.6vw,128px)}
+ #lista{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;align-items:start}#lista .pr{margin:0}#lista .pr:first-child,#lista .pr:last-child:nth-child(even){grid-column:1/-1}
+ #lista .pr:is(:first-child,:last-child:nth-child(even)) canvas{aspect-ratio:5/4}#lista .pr:is(:first-child,:last-child:nth-child(even)) .tabla{width:62%}#lista .pr:is(:first-child,:last-child:nth-child(even)) .lin{font-size:62px}
+ .pr .tabla{margin-inline:14px}.inf{padding-inline:4px}.nada{grid-column:1/-1;margin:0}
+ .fi{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;padding:0 28px 60px}.fi .tabla{margin:0 0 24px;width:calc(100% + 130px);margin-left:-130px;margin-top:36px}.fi .tabla .lin{font-size:clamp(70px,7.4vw,120px)}
+ .fi .foto canvas{height:calc(100vh - 100px);min-height:600px;aspect-ratio:auto}.fi .dat{padding:0}.pie{position:static;padding:22px 0 0;max-width:420px}
+ footer{margin-top:60px;padding:48px 28px;grid-template-columns:1fr auto;align-items:end}
+ .pan{grid-template-columns:1.25fr 1fr;padding:34px 28px 80px;gap:48px}.pan>.full{grid-column:1/-1}.pan h1{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div><dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="prendas.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), P=i=>PRENDAS.find(p=>p.id==i);
+const stock={}; PRENDAS.forEach(p=>p.col.forEach((c,ci)=>TALLAS(p.tipo).forEach((t,ti)=>stock[[p.id,c,t]]=[4,6,2,1,5,0,3,7][(p.id*3+ci*5+ti*2)%8])));
+stock[[1,'blanco','M']]=2; stock[[3,'azul','L']]=1; stock[[7,'blanco','Única']]=5; stock[[3,'azul','M']]=4;
+let F={tipo:'',talla:'',color:''}, carro=[], sel={}, prod=1;
+let pedidos=[
+ {id:1043,quien:'Camila R.',modo:'Envío',it:[{p:1,c:'blanco',t:'M',q:2}],est:'nuevo'},
+ {id:1042,quien:'Diego M.',modo:'Recojo',it:[{p:3,c:'azul',t:'L',q:1},{p:7,c:'blanco',t:'Única',q:1}],est:'nuevo'},
+ {id:1041,quien:'Andrea V.',modo:'Recojo',it:[{p:1,c:'blanco',t:'M',q:1}],est:'nuevo'}];
+const vend={1:23,3:17,5:12,2:9,8:6}, Q=k=>stock[k]||0, bs=n=>'Bs '+n, tot=it=>it.reduce((s,i)=>s+P(i.p).pre*i.q,0);
+const letrero=(p,cl='')=>`<span class="tabla t-${p.tabla} ${cl}">${p.l.map(l=>`<span><span class="lin">${l}</span></span>`).join('')}</span>`;
+const barra=()=>`<header><button class="marca" data-ir="catalogo">Esquina Bajo</button><button class="ped" data-ped>Tu pedido (${carro.reduce((s,i)=>s+i.q,0)})</button></header>`;
+const pieP=`<footer><div><p class="g">Esquina Bajo</p><p>Ropa urbana hecha en Cochabamba. Tienda de ejemplo: la marca y las prendas son inventadas.</p></div><div><p><button class="lnk" data-ir="panel">Panel de la dueña</button></p><p>Desarrollado por <a href="https://mandragoradev.com">MandragoraDev</a></p></div></footer>`;
+const ir=h=>location.hash=h;
+
+function catalogo(){
+ const op=(v,l,a)=>`<option value="${v}" ${a===v?'selected':''}>${l}</option>`;
+ $('#app').innerHTML=barra()+`<main id="cat"><section id="filtro" aria-label="Filtrar prendas"><h1 class="tabla">
+ <label><span class="lin" data-l="tipo"></span><select data-f="tipo" aria-label="Prenda">${op('','Todo',F.tipo)}${['Polera','Canguro','Polerón','Gorra','Bolsa'].map(t=>op(t,t,F.tipo)).join('')}</select></label>
+ <label><span class="lin" data-l="talla"></span><select data-f="talla" aria-label="Talla">${op('','Todas las tallas',F.talla)}${['S','M','L','XL','Única'].map(t=>op(t,t,F.talla)).join('')}</select></label>
+ <label><span class="lin" data-l="color"></span><select data-f="color" aria-label="Color">${op('','Todos los colores',F.color)}${Object.entries(COLORES).map(([k,c])=>op(k,c.n,F.color)).join('')}</select></label></h1>
+ <p class="ayuda"><span id="cuenta" role="status"></span><span id="limp"></span></p></section><section id="lista" aria-label="Prendas"></section></main>`+pieP;
+ filtrar();
+}
+function filtrar(anima){
+ const pl={Polera:'Poleras',Canguro:'Canguros','Polerón':'Polerones',Gorra:'Gorras',Bolsa:'Bolsas'};
+ $('[data-l=tipo]').textContent=F.tipo?pl[F.tipo]:'Todo'; $('[data-l=talla]').textContent=F.talla?(F.talla==='Única'?'Talla única':'Talla '+F.talla):'Cada talla'; $('[data-l=color]').textContent=F.color?'En '+COLORES[F.color].n:'Todo color';
+ const cab=(p,c,t)=>Q([p.id,c,t])>0, r=PRENDAS.map(p=>{ if(F.tipo&&p.tipo!==F.tipo)return; const cs=p.col.filter(c=>(!F.color||c===F.color)&&TALLAS(p.tipo).some(t=>(!F.talla||t===F.talla)&&cab(p,c,t))); return cs.length&&{p,c:cs[0]}}).filter(Boolean);
+ $('#cuenta').textContent=r.length===1?'1 prenda':r.length+' prendas';
+ $('#limp').innerHTML=F.tipo||F.talla||F.color?'<button data-limpiar>Ver todo</button>':'Toca una línea para filtrar';
+ $('#lista').innerHTML=r.map(({p,c})=>`<button class="pr" data-prod="${p.id}" data-c="${c}" aria-label="${p.tipo} ${p.n}, ${bs(p.pre)}"><canvas data-cv="${p.id}" data-c="${c}"></canvas>${letrero(p)}<span class="inf"><span><b>${bs(p.pre)}</b><br>${p.tipo}, ${p.col.length>1?p.col.length+' colores':'un color'}</span><span class="tl">${TALLAS(p.tipo).map(t=>`<span class="${p.col.some(k=>(!F.color||k===F.color)&&cab(p,k,t))?'':'no'}">${t}</span>`).join('')}</span></span></button>`).join('')||`<p class="nada">No queda nada con esa combinación. Cambia la talla o el color en el letrero.</p>`;
+ fotos(); encajar($('#lista')); encajar($('#filtro'),anima===true);
+}
+function fotos(r=document){ r.querySelectorAll('canvas[data-cv]').forEach((c,i)=>{const gr=c.closest('#lista .pr:first-child,#lista .pr:last-child:nth-child(even)')&&innerWidth>=900; pintar(c,P(c.dataset.cv),c.dataset.c,gr?1.25:.8,gr?1100:c.closest('.it')?200:760)}) }
+
+function ficha(id){
+ const p=P(id); prod=p.id; if(!sel.c||!p.col.includes(sel.c))sel={c:p.col[0]}; if(TALLAS(p.tipo).length===1)sel.t='Única';
+ $('#app').innerHTML=barra()+`<main class="fi"><div class="foto"><canvas role="img"></canvas></div><div class="dat"><h1 class="tabla t-${p.tabla}" aria-label="${p.n}">${p.l.map(l=>`<span><span class="lin">${l}</span></span>`).join('')}</h1>
+ <p class="pre">${bs(p.pre)}</p><p>${p.tipo}. ${p.d}</p>
+ <fieldset><legend>Color</legend><div class="ops">${p.col.map(c=>`<label><input type="radio" name="c" value="${c}" ${c===sel.c?'checked':''}><span><i style="background:${COLORES[c].h}"></i>${COLORES[c].n}</span></label>`).join('')}</div></fieldset>
+ <fieldset><legend>Talla</legend><div class="ops" id="ta"></div></fieldset><p class="quedan" role="status"></p><div class="pie"><button class="btn" data-agr></button></div></div></main>`+pieP;
+ tallas(); encajar();
+}
+const enCarro=k=>carro.filter(i=>[i.p,i.c,i.t].join()===k.join()).reduce((s,i)=>s+i.q,0);
+function tallas(){
+ const p=P(prod); if(sel.t&&!Q([p.id,sel.c,sel.t]))sel.t=''; $('.foto canvas').setAttribute('aria-label',`${p.tipo} ${p.n} color ${COLORES[sel.c].n}`);
+ pintar($('.foto canvas'),p,sel.c,innerWidth>=900?.86:.8,1100);
+ $('#ta').innerHTML=TALLAS(p.tipo).map(t=>`<label><input type="radio" name="t" value="${t}" ${sel.t===t?'checked':''} ${Q([p.id,sel.c,t])?'':'disabled'}><span>${t}</span></label>`).join(''); boton();
+}
+function boton(){const p=P(prod),k=[p.id,sel.c,sel.t],n=sel.t?Q(k)-enCarro(k):0,b=$('[data-agr]');
+ $('.quedan').textContent=!sel.t?(TALLAS(p.tipo).some(t=>!Q([p.id,sel.c,t]))?'Las tallas tachadas están agotadas.':''):n<=0?'Ya tienes en tu pedido todas las que quedan.':n<=2?(n===1?'Queda 1 sola.':`Quedan ${n}.`):'Disponible.';
+ b.disabled=!sel.t||n<=0; b.textContent=sel.t?'Agregar al pedido':'Elige tu talla'}
+
+function abrePed(){
+ const d=$('#dlg'), T=tot(carro); d.innerHTML=`<div class="dl"><div class="cab"><h2 id="dt">Tu pedido</h2><button class="lnk" data-cerrar>Cerrar</button></div>`+(carro.length?carro.map((i,n)=>`<div class="it"><canvas data-cv="${i.p}" data-c="${i.c}"></canvas><div><b>${P(i.p).n}</b><br>${COLORES[i.c].n}, talla ${i.t.toLowerCase()==='única'?'única':i.t}<br>${bs(P(i.p).pre*i.q)}</div><div class="pasos"><button data-q="${n},-1" aria-label="Quitar una">−</button><b>${i.q}</b><button data-q="${n},1" aria-label="Agregar una" ${i.q>=Q([i.p,i.c,i.t])?'disabled':''}>+</button></div></div>`).join('')+
+ `<label class="cam">Tu nombre<input type="text" id="nom" autocomplete="given-name" value="${esc(sel.nom||'')}"></label><fieldset><legend>Entrega</legend><div class="ops">${['Recojo','Envío'].map((m,i)=>`<label><input type="radio" name="m" value="${m}" ${i?'':'checked'}><span>${m==='Recojo'?'Paso a recoger':'Envío a domicilio'}</span></label>`).join('')}</div></fieldset><div class="tot"><span>Total</span><span>${bs(T)}</span></div><button class="btn" data-enviar>Enviar pedido por WhatsApp</button><p class="nota">Pagas después, con el QR que te mandan por WhatsApp.</p>`:`<p>Todavía no elegiste nada.</p><br><button class="btn sec" data-cerrar>Ver las prendas</button>`)+`</div>`;
+ if(!d.open)d.showModal(); fotos(d);
+}
+function enviar(){
+ const nom=($('#nom').value.trim()||'Sin nombre'), modo=$('[name=m]:checked').value, id=Math.max(...pedidos.map(p=>p.id))+1;
+ const m=`Hola, quiero hacer este pedido (n.º ${id}):\n\n${carro.map(i=>`${i.q} × ${P(i.p).tipo} «${P(i.p).n}», ${COLORES[i.c].n.toLowerCase()}, talla ${i.t}: ${bs(P(i.p).pre*i.q)}`).join('\n')}\n\nTotal: ${bs(tot(carro))}\nEntrega: ${modo==='Envío'?'a domicilio':'paso a recoger'}\nNombre: ${nom}`;
+ pedidos.unshift({id,quien:nom,modo,it:carro,est:'nuevo'}); carro=[];
+ $('#dlg').innerHTML=`<div class="dl"><div class="cab"><h2 id="dt">Así llega a WhatsApp</h2><button class="lnk" data-cerrar>Cerrar</button></div><p>Es una demo: el mensaje no se envía a nadie.</p><p class="msj"></p><button class="btn sec" data-ir="panel">Ver el pedido en el panel</button></div>`; $('.msj').textContent=m;
+}
+
+let avisoE={}, pst=1;
+function panel(){
+ const nv=pedidos.filter(p=>p.est==='nuevo').length, y=scrollY;
+ const po=Object.entries(stock).filter(([,n])=>n<=1).sort((a,b)=>a[1]-b[1]).slice(0,6), mx=Math.max(...Object.values(vend)), p=P(pst);
+ $('#app').innerHTML=`<div id="panel"><header><span class="marca" style="line-height:44px">Esquina Bajo</span><button class="lnk" data-ir="catalogo">Ver la tienda</button></header><main class="pan">
+ <h1 class="full">${nv?`Tienes ${nv} ${nv===1?'pedido':'pedidos'} por confirmar`:'No hay pedidos por confirmar'}</h1>
+ <section><h2>Pedidos</h2>${pedidos.map(o=>`<article class="or ${o.est!=='nuevo'?'ok':''}"><div class="a"><span>${esc(o.quien)}, n.º ${o.id}</span><span>${bs(tot(o.it))}</span></div><ul>${o.it.map(i=>`<li>${i.q} × ${P(i.p).n}, ${COLORES[i.c].n.toLowerCase()}, ${i.t}</li>`).join('')}<li>${o.modo==='Envío'?'Envío a domicilio':'Pasa a recoger'}</li></ul>${avisoE[o.id]?`<p class="err" role="alert">${avisoE[o.id]}</p>`:''}${o.est==='nuevo'?`<div class="bs"><button class="btn" data-conf="${o.id}">Confirmar venta</button><button class="btn ot" data-anu="${o.id}">Anular</button></div>`:`<p class="est">${o.est}</p>`}</article>`).join('')}</section>
+ <div><section class="av"><h2>Se está acabando</h2><ul>${po.map(([k,n])=>{const[a,c,t]=k.split(',');return`<li><span>${P(a).n}, ${COLORES[c].n.toLowerCase()}, ${t}</span><b class="${n?'':'cero'}">${n?'Queda '+n:'Agotada'}</b></li>`}).join('')}</ul></section>
+ <section class="ven" style="margin-top:36px"><h2>Lo que más sale este mes</h2><ul>${Object.entries(vend).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([i,n])=>`<li><span>${P(i).n}</span><b>${n} vendidas</b><i style="--v:${n/mx*100}%"></i></li>`).join('')}</ul></section></div>
+ <section class="full"><h2>Prendas y stock</h2><select class="sel" data-pst aria-label="Elegir prenda">${PRENDAS.map(q=>`<option value="${q.id}" ${q.id==pst?'selected':''}>${q.n} (${q.tipo.toLowerCase()})</option>`).join('')}</select>
+ <div class="mx"><table class="mat"><thead><tr><th>Color</th>${TALLAS(p.tipo).map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${p.col.map(c=>`<tr><th scope="row">${COLORES[c].n}</th>${TALLAS(p.tipo).map(t=>{const k=[p.id,c,t],n=Q(k);return`<td data-t="${t}" class="${n===0?'cero':n<=2?'bajo':''}"><div class="pasos"><button data-st="${k},-1" aria-label="Quitar una de ${COLORES[c].n} ${t}" ${n?'':'disabled'}>−</button><b>${n}</b><button data-st="${k},1" aria-label="Sumar una de ${COLORES[c].n} ${t}">+</button></div></td>`}).join('')}</tr>`).join('')}</tbody></table></div></section></main></div>`; scrollTo(0,y);
+}
+function confirmar(id){const o=pedidos.find(p=>p.id==id); if(o.est!=='nuevo')return; const f=o.it.find(i=>Q([i.p,i.c,i.t])<i.q);
+ if(f){const n=Q([f.p,f.c,f.t]);avisoE[id]=`No alcanza: ${n?'queda '+n:'no queda ninguna'} de ${P(f.p).n}, ${COLORES[f.c].n.toLowerCase()}, ${f.t}. Suma stock o anula el pedido.`}
+ else{delete avisoE[id];o.it.forEach(i=>{stock[[i.p,i.c,i.t]]-=i.q;vend[i.p]=(vend[i.p]||0)+i.q});o.est='Venta confirmada, stock descontado'} panel()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ir){$('#dlg').close();ir(d.ir)} else if(d.prod){sel={c:d.c,nom:sel.nom};ir('p/'+d.prod)} else if('ped'in d)abrePed(); else if('cerrar'in d)$('#dlg').close();
+ else if('limpiar'in d){F={tipo:'',talla:'',color:''};catalogo()} else if('agr'in d){const i=carro.find(i=>i.p===prod&&i.c===sel.c&&i.t===sel.t);i?i.q++:carro.push({p:prod,c:sel.c,t:sel.t,q:1});$('.ped').textContent=`Tu pedido (${carro.reduce((s,i)=>s+i.q,0)})`;boton();abrePed()}
+ else if(d.q){const[n,v]=d.q.split(',').map(Number);sel.nom=$('#nom')?.value;carro[n].q+=v;if(!carro[n].q)carro.splice(n,1);const t=$('.ped');if(t)t.textContent=`Tu pedido (${carro.reduce((s,i)=>s+i.q,0)})`;if($('[data-agr]'))boton();abrePed()}
+ else if('enviar'in d)enviar(); else if(d.conf)confirmar(d.conf); else if(d.anu){pedidos.find(p=>p.id==d.anu).est='Pedido anulado';delete avisoE[d.anu];panel()}
+ else if(d.st){const a=d.st.split(','),v=+a.pop();stock[a]=Math.max(0,Q(a)+v);panel()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f){F[t.dataset.f]=t.value;filtrar(true)}else if(t.name==='c'){sel.c=t.value;tallas()}else if(t.name==='t'){sel.t=t.value;boton()}else if('pst'in t.dataset){pst=t.value;panel()}});
+const ruta=()=>{const h=location.hash.slice(1);scrollTo(0,0);h==='panel'?panel():h.startsWith('p/')&&P(h.slice(2))?ficha(h.slice(2)):catalogo()};
+addEventListener('hashchange',ruta);let r;addEventListener('resize',()=>{clearTimeout(r);r=setTimeout(()=>encajar(),100)});
+document.fonts.load('900 40px Archivo').finally(()=>{ruta();document.fonts.ready.then(()=>encajar());let an=0;new ResizeObserver(()=>{const w=document.documentElement.clientWidth;if(w!==an){an=w;encajar()}}).observe(document.documentElement)});
+</script></body></html>
