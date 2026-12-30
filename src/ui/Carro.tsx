@@ -47,7 +47,7 @@ export function Carro({ prendas, children }: { prendas: Prenda[]; children: Reac
         <form className="dl" onSubmit={enviar} noValidate>
           <div className="cab"><h2 id="titulo-pedido">{enviado ? 'Así llega a WhatsApp' : 'Tu pedido'}</h2><button type="button" className="lnk" onClick={cerrar}>Cerrar</button></div>
           {enviado ? <>
-            <p role="status">Pedido n.º {enviado.id} registrado. Es una demo: el mensaje no se envía a nadie.</p>
+            <p role="status">Pedido n.º {enviado.id} registrado. Todavía no recibimos pedidos de verdad: este mensaje no se envía.</p>
             <p className="msj">{mensajeWhatsApp(enviado)}</p>
             <button type="button" className="btn sec" onClick={() => { cerrar(); router.push('/panel'); }}>Ver el pedido en el panel</button>
           </> : lineas.length ? <>

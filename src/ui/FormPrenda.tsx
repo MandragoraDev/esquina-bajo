@@ -13,7 +13,7 @@ export function FormPrenda({ p }: { p?: Prenda }) {
   const enviar = (ev: FormEvent<HTMLFormElement>) => { ev.preventDefault(); const f = new FormData(ev.currentTarget); if (!esperando) startTransition(() => guardar(f)); };
   return (
     <form onSubmit={enviar} noValidate>
-      {p ? <input type="hidden" name="estampado" value={estampado} /> : <fieldset><legend>Foto</legend><small>La foto define si es polera, canguro, gorra o bolsa. En esta demo eliges entre las que ya están listas.</small>
+      {p ? <input type="hidden" name="estampado" value={estampado} /> : <fieldset><legend>Foto</legend><small>La foto define si es polera, canguro, gorra o bolsa. Por ahora eliges entre las que ya están listas.</small>
         <div className="fotos">{ESTAMPADOS.map((x) => <label key={x.id}><input type="radio" name="estampado" value={x.id} checked={x.id === estampado} onChange={() => elegir(x.id)} /><img src={foto(x.id, x.colores[0]!, '-mini')} alt="" width={160} height={200} />{x.nombre}, {x.tipo.toLowerCase()}</label>)}</div></fieldset>}
       <label className="cam">Nombre<small>Sale pintado en el letrero. Hasta 28 letras.</small><input name="nombre" defaultValue={p?.nombre} maxLength={28} autoComplete="off" /></label>
       <label className="cam corto">Precio en bolivianos<input name="precio" inputMode="numeric" defaultValue={p?.precio} autoComplete="off" /></label>

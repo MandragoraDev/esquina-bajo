@@ -137,7 +137,7 @@ export async function guardarPrenda(tienda: string, id: number | null, d: DatosP
     let n = id;
     if (n === null) {
       const r = (await q<{ n: number; cuantas: number }>('select coalesce(max(id), 0) + 1 as n, count(*)::int as cuantas from prendas where tienda = $1', [tienda])).filas[0]!;
-      if (r.cuantas >= MAX_PRENDAS) throw new Aviso(`Esta demo llega hasta ${MAX_PRENDAS} prendas.`);
+      if (r.cuantas >= MAX_PRENDAS) throw new Aviso(`Puedes tener hasta ${MAX_PRENDAS} prendas.`);
       n = r.n;
       await q('insert into prendas (tienda, id, nombre, tipo, precio, descripcion, historia, estampado, colores, visible) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)', [tienda, n, d.nombre, e.tipo satisfies Tipo, d.precio, d.descripcion, d.historia, estampado, colores, d.visible]);
     } else {

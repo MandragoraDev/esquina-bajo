@@ -1,6 +1,8 @@
 # Esquina Bajo
 
-Tienda de ropa urbana con el arte de los micros antiguos de Cochabamba. Es una demo: la marca y las prendas son inventadas.
+Tienda de ropa urbana con el arte de los micros antiguos de Cochabamba.
+
+© 2026 Esquina Bajo. Todos los derechos reservados. El código, los dibujos, las fotos editadas y el diseño no se pueden copiar, modificar ni usar sin permiso escrito. Las letras y las fotos de base conservan sus propias licencias.
 
 **La clienta o el cliente** filtra por prenda, talla y color, arma su pedido y ve el mensaje tal como llegaría a WhatsApp.
 **El panel** (`/panel`) muestra pedidos, stock por talla y color, lo que se acaba, lo más vendido, y permite crear y editar prendas.
