@@ -3,3 +3,9 @@ node_modules/
 fotos/originales/
 fotos/trabajo/
 fotos/__pycache__/
+.next/
+.datos/
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+.vercel
