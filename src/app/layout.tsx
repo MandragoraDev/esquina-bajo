@@ -9,9 +9,11 @@ const holtwood = localFont({ src: '../fuentes/holtwood-one-sc-latin-400-normal.w
 const oleo = localFont({ src: '../fuentes/oleo-script-latin-700-normal.woff2', variable: '--oleo', weight: '700' });
 const grenze = localFont({ src: '../fuentes/grenze-gotisch-latin-900-normal.woff2', variable: '--grenze', weight: '900', preload: false });
 
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const sitio = process.env.NEXT_PUBLIC_SITIO ?? (vercel ? `https://${vercel}` : 'http://localhost:4180');
 const descripcion = 'Ropa urbana hecha en Cochabamba, con el arte de los micros antiguos. Elige tu talla y color y pide por WhatsApp.';
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITIO ?? 'http://localhost:4180'),
+  metadataBase: new URL(sitio),
   title: { default: 'Esquina Bajo, ropa que también habla', template: '%s, Esquina Bajo' },
   description: descripcion,
   openGraph: { type: 'website', locale: 'es_BO', siteName: 'Esquina Bajo', description: descripcion },

@@ -3,9 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": ">=24" },
   "scripts": {
     "dev": "node scripts/local.ts dev",
     "build": "next build",
+    "vercel-build": "node scripts/preparar.ts && next build",
     "start": "next start -p 4180",
     "local": "node scripts/local.ts start",
     "tipos": "tsc --noEmit",

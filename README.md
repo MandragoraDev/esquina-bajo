@@ -29,7 +29,7 @@ Abre http://localhost:4180. `npm test` corre las pruebas y `npm run build` segui
 
 ## Publicar
 
-Variables: `DATABASE_URL` (Postgres, por ejemplo Neon) y `NEXT_PUBLIC_SITIO` (dirección pública). La primera vez, `npm run db:preparar` crea las tablas y carga la tienda modelo.
+En Vercel, con una base de Neon conectada desde Storage (deja puesta `DATABASE_URL`). Cada publicación crea las tablas que falten y recarga la tienda modelo, sin tocar las copias de los visitantes. En otro servidor: `npm run db:preparar` y `npm run build`.
 
 ## Carpetas
 
