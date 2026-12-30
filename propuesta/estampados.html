@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Estampados</title><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Holtwood+One+SC&family=Oleo+Script:wght@700&family=Grenze+Gotisch:wght@900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#26262b;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:20px;align-items:center}svg{width:100%;height:auto}</style><body><script src="arte.js"></script><script>
+Promise.all(['900 20px Archivo','20px "Holtwood One SC"','700 20px "Oleo Script"','900 20px "Grenze Gotisch"'].map(f=>document.fonts.load(f,'AÁÑé'))).then(()=>{document.body.insertAdjacentHTML('beforeend',Object.entries(ARTE).map(([k,f])=>`<div id="${k}">${f().replace(/id="(oro|fue|fuh|cro|roj|vid|faro|ojo|borde)"/g,`id="${k}$1"`).replace(/url\(#(\w+)\)/g,`url(#${k}$1)`)}</div>`).join(''));document.body.dataset.ok=1})
+</script></body></html>

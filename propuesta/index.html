@@ -1,49 +1,39 @@
 <!DOCTYPE html>
 <html lang="es-BO"><head><meta charset="utf-8"><title>Propuesta: tienda de ropa urbana</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Modak&family=Grenze+Gotisch:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#14246e;font:500 18px/1.5 Archivo,system-ui,sans-serif}
 main{max-width:1240px;margin:0 auto;padding:40px 20px 80px}h1,h2,h3,p,ul{margin:0;padding:0}
-h1{font-size:clamp(34px,5vw,60px);font-weight:900;font-stretch:80%;line-height:1.02;max-width:18ch}h2{font-size:clamp(28px,3vw,40px);font-weight:900;font-stretch:84%;line-height:1.1;margin:72px 0 10px}
-h3{font-size:22px;font-weight:800;margin-bottom:4px}p{max-width:66ch}h1+p{margin-top:14px}a{color:inherit;text-underline-offset:3px}
+h1{font-size:clamp(34px,5vw,60px);font-weight:900;font-stretch:80%;line-height:1.02;max-width:22ch}h2{font-size:clamp(28px,3vw,40px);font-weight:900;font-stretch:84%;line-height:1.1;margin:72px 0 10px}
+h3{font-size:22px;font-weight:800;margin-bottom:4px}p{max-width:66ch}h1+p{margin-top:14px}.tit{border-top:12px solid #d3161f;padding-top:26px}a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid #14246e;outline-offset:3px}
-.dirs{display:grid;gap:36px;margin-top:26px}.dir figure{margin:0 0 14px;height:560px;position:relative;overflow:hidden;border-radius:6px}.dir canvas,.dir img{width:100%;height:100%;object-fit:cover;display:block}
-.dir p+p{margin-top:8px}
-@media(min-width:900px){.dirs{grid-template-columns:1.35fr 1fr 1fr;gap:24px}.dir figure{height:620px}}
-.a{background:#a9dcf5;padding:14px}.a .tabla{background:#ffcf1a;border-radius:6px;padding:10px 0 4px}.a .tabla>span{display:block;padding:.05em 16px 0;overflow:hidden}.a .lin{display:inline-block;transform-origin:0 50%;white-space:nowrap;font-weight:900;line-height:.96;font-size:clamp(70px,7vw,96px);vertical-align:top}
-.a canvas{height:calc(100% - 190px);margin-top:12px}
-.b{background:#8a86b8;color:#eaf6d8}.b img{position:absolute;inset:0}.b b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 clamp(96px,8vw,112px)/.9 Modak;color:#dff58a}.b span{position:absolute;left:18px;top:16px;font-weight:700;font-size:20px;color:#fff;max-width:11ch;line-height:1.15}
-.b i{position:absolute;inset:0;background:repeating-linear-gradient(101deg,#fff0 0 13px,#ffffff70 13px 14px,#fff0 14px 31px);mask:repeating-linear-gradient(#000 0 22px,#0000 22px 64px)}
-.c{background:#0b5a3c;color:#f6ecd2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px}.c b{font:900 clamp(84px,7.6vw,104px)/.9 "Grenze Gotisch"}.c svg{width:min(100%,280px)}.c span{font:700 27px/1.1 "Grenze Gotisch";text-align:center}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.gal img{width:100%;height:300px;object-fit:contain;background:#1a0d18;padding:14px;border-radius:6px}@media(min-width:900px){.gal{grid-template-columns:repeat(4,1fr);gap:16px}.gal img{height:380px}}
 .barra{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.barra button{font:inherit;font-weight:700;color:#14246e;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#d8f0fb;cursor:pointer}.barra button[aria-pressed=true]{background:#14246e;color:#fff}
-.vis{display:grid;gap:24px;align-items:start}.vis iframe{border:0;display:block;background:#a9dcf5}.cel{width:100%;max-width:390px;height:780px;border-radius:26px;outline:8px solid #14246e;outline-offset:-1px;margin:8px auto;overflow:hidden}.cel iframe{width:100%;height:100%}
+.vis{display:grid;gap:24px;align-items:start}.vis iframe{border:0;display:block;background:#86101c}.cel{width:100%;max-width:390px;height:780px;border-radius:26px;outline:8px solid #14246e;outline-offset:-1px;margin:8px auto;overflow:hidden}.cel iframe{width:100%;height:100%}
 .pc{display:none;border:8px solid #14246e;border-radius:10px;overflow:hidden;position:relative;aspect-ratio:1280/800}.pc iframe{width:1280px;height:800px;transform-origin:0 0;position:absolute}
 @media(min-width:900px){.vis{grid-template-columns:350px 1fr;gap:36px}.cel{height:720px}.pc{display:block}}
 .dec{display:grid;gap:30px;margin-top:22px}@media(min-width:900px){.dec{grid-template-columns:1fr 1fr;gap:36px 56px}}.dec p+p{margin-top:8px}
 .rec{background:#fff1b8;padding:12px 16px;border-radius:6px;margin-top:10px}ul{padding-left:1.1em;max-width:66ch}li{margin:6px 0}
 footer{margin-top:80px;font-size:16px}
 </style></head><body><main>
-<h1>Una tienda de ropa que habla como pasajero de micro</h1>
-<p>Propuesta para la parte 1. Hay tres marcas posibles, una maqueta que se puede usar y cuatro decisiones con mi recomendación. Nada de esto está construido todavía.</p>
-
-<h2>Tres marcas posibles</h2>
-<div class="dirs">
-<section class="dir"><figure class="a"><div class="tabla"><span><span class="lin">ESQUINA</span></span><span><span class="lin">BAJO</span></span></div><canvas id="ca" role="img" aria-label="Polera amarilla con el letrero Esquina Bajo"></canvas></figure>
-<h3>Esquina Bajo, mi recomendada</h3><p>Lo que uno dice para bajarse del micro. El estilo sale de los letreros de ruta del parabrisas: tablas de color y letras que se estiran hasta llenarlas. Cada prenda lleva una frase de adentro del micro.</p><p>La recomiendo porque el letrero también sirve: es el filtro de la tienda. No encontré una marca de ropa con este nombre.</p></section>
-<section class="dir"><figure class="b"><img src="https://images.unsplash.com/photo-1622445275649-b1922cc3e837?w=900&q=70&auto=format" alt="Mujer con polera blanca bajo un paraguas de colores"><i></i><span>Ropa para cuando no para de lloviznar</span><b>chilchi</b></figure>
-<h3>Chilchi</h3><p>Así le decimos a la llovizna. Colores de paraguas, letras gordas como gotas y prendas pensadas para mojarse. Es más tierna y menos callejera.</p><p>No encontré una marca de ropa con este nombre. Hay una parecida, CHICH, en Australia.</p></section>
-<section class="dir"><figure class="c"><b>Kencha</b><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0b5a3c" stroke-width="3"><g transform="rotate(-9 65 120)"><rect x="12" y="66" width="100" height="100" rx="14" fill="#f6ecd2"/><circle cx="62" cy="116" r="15" fill="#c8202f"/></g><g transform="rotate(13 145 75)"><rect x="100" y="22" width="86" height="86" rx="12" fill="#f6ecd2"/><g fill="#0b5a3c"><circle cx="123" cy="45" r="8"/><circle cx="163" cy="85" r="8"/></g></g></g></svg><span>Trece de cada prenda,<br>ni una más</span></figure>
-<h3>Kencha</h3><p>Ropa para el que siempre tiene mala suerte. Mesa verde de cacho, dados y letra gótica. Tiene mucho humor, pero es más oscura y el chiste no se entiende fuera de Bolivia.</p><p>Existe una tienda francesa pequeña de estampados con este nombre.</p></section>
+<div class="tit"><h1>Esquina Bajo, versión 2: la tienda ahora es un micro</h1><p>El nombre quedó elegido. Esta versión cambia los estampados y el diseño, a partir de los micros antiguos, la diablada, la morenada y el Chiru Chiru. Sigue siendo una maqueta: la app todavía no está construida.</p></div>
+<h2>Qué encontré y dónde se usa</h2>
+<div class="dec">
+<section><h3>Micros antiguos</h3><p>Los Dodge de fines de los 70 llevan el nombre en el visor, una frase en cinta, la letra de la línea y tablitas de ruta que alternan rojo y azul. La portada de la tienda es ese frente, y las tablitas son los filtros. Cada prenda se ve por una ventanilla, con franjas pintadas debajo.</p></section>
+<section><h3>Diablada</h3><p>La careta lleva ojos saltones, dientes de espejo y víboras o sapos en la frente. El rojo representaba la ira. El canguro «El diablo paga pasaje» usa todo eso en la espalda.</p></section>
+<section><h3>Chiru Chiru</h3><p>Ladrón de la leyenda de Oruro, devoto de la Virgen del Socavón. El apodo viene de un pajarito o de su pelo enredado, según quién lo cuente. Por eso su pelo es un nido. Dejé fuera a la Virgen por respeto.</p></section>
+<section><h3>Morenada</h3><p>La máscara negra representa a personas esclavizadas y agotadas. No la usé como adorno en una polera. En su lugar está el quirquincho hecho matraca, que es el sonido de la danza y un símbolo de Oruro.</p></section>
 </div>
-
-<h2>La maqueta de Esquina Bajo</h2>
-<p>Se puede tocar. Filtra desde el letrero, cambia el color de una prenda, arma un pedido y confírmalo en el panel para ver bajar el stock. Al recargar, todo vuelve a empezar.</p>
+<h2>Los ocho estampados</h2><p>Son dibujos propios, hechos para esta marca. Se pueden ampliar o cambiar sin perder calidad.</p>
+<div class="gal" id="gal"></div>
+<h2>La maqueta</h2>
+<p>Se puede tocar. Filtra desde las tablitas del parabrisas, cambia el color de una prenda, arma un pedido y confírmalo en el panel para ver bajar el stock. Al recargar, todo vuelve a empezar.</p>
 <div class="barra" role="group" aria-label="Pantalla"><button data-v="catalogo" aria-pressed="true">Catálogo</button><button data-v="p/1" aria-pressed="false">Ficha de prenda</button><button data-v="panel" aria-pressed="false">Panel de la dueña</button></div>
 <div class="vis"><div class="cel"><iframe id="f1" title="Maqueta en celular" src="tienda.html"></iframe></div><div class="pc"><iframe id="f2" title="Maqueta en computadora" src="tienda.html"></iframe></div></div>
 <p style="margin-top:14px"><a href="tienda.html" target="_blank">Abrir la maqueta en pantalla completa</a></p>
 
-<h2>Cuatro decisiones</h2>
+<h2>Cuatro decisiones que siguen abiertas</h2>
 <div class="dec">
 <section><h3>Dónde se guardan los datos</h3><p>Supabase gratis pausa el proyecto si pasa una semana sin uso: una demo de portafolio podría amanecer apagada. Neon gratis no lo pausa: se duerme a los 5 minutos y despierta con la siguiente visita. Incluye 1 GB y 100 horas de cómputo al mes.</p><p class="rec">Recomiendo Next.js en Vercel con Neon (Postgres). La base de datos misma impide vender de más o descontar dos veces. El plan gratis de Vercel es para uso personal o no comercial: sirve para esta demo, pero una tienda real necesitaría el plan pagado.</p></section>
 <section><h3>Cómo prueba alguien el panel</h3><p>Si todos usan los mismos datos, el primero que vacíe el stock arruina la demo. Pedir contraseña espanta a la gente.</p><p class="rec">Recomiendo que cada visitante reciba su propia copia de la tienda, sin registrarse. Sus cambios solo los ve esa persona, puede reiniciarla con un botón y se borra sola a las 24 horas.</p></section>
@@ -53,9 +43,9 @@ footer{margin-top:80px;font-size:16px}
 
 <h2>Qué incluye la parte 1</h2>
 <ul><li>Para la clienta: catálogo con filtros por talla y color, ficha, carrito y pedido con el detalle para WhatsApp.</li><li>Para la dueña: crear y editar prendas, stock por talla y color, y pedidos para confirmar o anular. La maqueta no muestra todavía el formulario para crear una prenda.</li><li>Avisos de lo que se acaba y de lo que más se vende. Precios en bolivianos y pago coordinado por WhatsApp.</li><li>El pedido no aparta la prenda: el stock baja recién cuando la dueña confirma. Si ya no alcanza, el panel lo avisa y no deja confirmar.</li><li>Queda fuera el vendedor con IA. El catálogo y el stock se consultarán desde un solo lugar del código, para poder conectarlo después.</li></ul>
-<footer><p>Planes revisados el 30 de diciembre de 2026: <a href="https://neon.com/docs/introduction/plans">Neon</a>, <a href="https://supabase.com/pricing">Supabase</a>, <a href="https://vercel.com/legal/terms">Vercel</a>, <a href="https://unsplash.com/license">Unsplash</a>. Los nombres se buscaron en la web; no se revisó el registro de marcas ni Instagram.</p><p style="margin-top:10px">Desarrollado por <a href="https://mandragoradev.com">MandragoraDev</a></p></footer>
-</main><script src="prendas.js"></script><script>
-document.fonts.load('900 40px Archivo').finally(()=>{encajar();pintar(document.getElementById('ca'),PRENDAS[0],'amarillo',.95,900)});
-const pc=document.querySelector('.pc'),f2=document.getElementById('f2'),aj=()=>{f2.style.transform=`scale(${pc.clientWidth/1280})`;encajar()};addEventListener('resize',aj);aj();
+<footer><p>Investigación: <a href="https://archivodefolkloreboliviano.org/motivo/chiru-chiru/">Archivo de Folklore Boliviano</a>, <a href="https://bolivianthoughts.com/2026/02/04/oruro-evolucion-mascaras-de-la-diablada/">evolución de la careta</a>, <a href="https://carnaval-oruro.blogspot.com/2026/09/la-careta-de-la-diablada-el-rostro-del.html">careta de la diablada</a>, <a href="https://educabolivia.com/cultura/danzas/la-morenada/">morenada</a>, <a href="https://bolivianexpress.org/magazine-sub-item/412">frases de los micros</a>, <a href="https://www.opinion.com.bo/articulo/cochabamba/%EF%BB%BFmicros-viejos-servicio/20110326195400393632.html">micros viejos en Cochabamba</a>. Planes revisados el 30 de diciembre de 2026: <a href="https://neon.com/docs/introduction/plans">Neon</a>, <a href="https://supabase.com/pricing">Supabase</a>, <a href="https://vercel.com/legal/terms">Vercel</a>, <a href="https://unsplash.com/license">Unsplash</a>. Los nombres se buscaron en la web; no se revisó el registro de marcas ni Instagram.</p><p style="margin-top:10px">Desarrollado por <a href="https://mandragoradev.com">MandragoraDev</a></p></footer>
+</main><script src="estampas.js"></script><script>
+document.getElementById('gal').innerHTML=Object.entries({micro:'Micro Dodge de frente con la frase Esquina bajo',diablo:'Careta de diablada: El diablo también paga pasaje',chiru:'Chiru Chiru, el ladrón devoto, con velas y un pajarito en el pelo',quirquincho:'Quirquincho matraca: Que suene la matraca',golondrinas:'Dos golondrinas: No me sigas, yo también estoy perdido',corazon:'Corazón con alas: Valiente corazón, tu envidia es mi bendición',gorra:'Escudo con llamas y letra E gótica',ruta:'Tablitas de ruta: La Cancha, Heroínas, El Correo, El Prado, Quillacollo'}).map(([k,t])=>`<img src="${ESTAMPAS[k]}" alt="${t}">`).join('');
+const pc=document.querySelector('.pc'),f2=document.getElementById('f2'),aj=()=>{f2.style.transform=`scale(${pc.clientWidth/1280})`};addEventListener('resize',aj);aj();
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));['f1','f2'].forEach(i=>document.getElementById(i).src='tienda.html#'+b.dataset.v)});
 </script></body></html>
