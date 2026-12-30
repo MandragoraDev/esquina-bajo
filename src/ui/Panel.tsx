@@ -1,16 +1,19 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
 import { anular, confirmar, empezarDeNuevo, moverStock, type Resultado } from '@/app/acciones';
 import { cantidadDe, COLORES, POCO, tallasDe, type Color, type Prenda } from '@/lib/catalogo';
 
+/* Son formularios a propósito: si se tocan antes de que la página termine de cargar, React guarda el toque y lo cumple después. */
 export function BotonesPedido({ id, cliente }: { id: number; cliente: string }) {
-  const [error, setError] = useState(''), [esperando, empezar] = useTransition();
-  const hacer = (f: (id: number) => Promise<Resultado>) => () => { if (!esperando) empezar(async () => { const r = await f(id).catch(() => null); setError(r?.ok ? '' : (r?.error ?? 'No se pudo guardar. Revisa tu conexión y prueba otra vez.')); }); };
+  const [error, accion, esperando] = useActionState(async (_: string, f: FormData) => {
+    const r: Resultado | null = await (f.get('que') === 'anular' ? anular : confirmar)(id).catch(() => null);
+    return r?.ok ? '' : (r?.error ?? 'No se pudo guardar. Revisa tu conexión y prueba otra vez.');
+  }, '');
   return <>
     {error && <p className="err" role="alert">{error}</p>}
-    <div className="bs"><button className="btn" aria-busy={esperando} onClick={hacer(confirmar)}>Confirmar venta<span className="vh"> de {cliente}, pedido {id}</span></button>
-      <button className="btn ot" aria-busy={esperando} onClick={hacer(anular)}>Anular<span className="vh"> pedido {id} de {cliente}</span></button></div>
+    <form className="bs" action={accion} onSubmit={(e) => { if (esperando) e.preventDefault(); }}><button className="btn" name="que" value="confirmar" aria-busy={esperando}>Confirmar venta<span className="vh"> de {cliente}, pedido {id}</span></button>
+      <button className="btn ot" name="que" value="anular" aria-busy={esperando}>Anular<span className="vh"> pedido {id} de {cliente}</span></button></form>
   </>;
 }
 export function EmpezarDeNuevo() {

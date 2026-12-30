@@ -30,6 +30,9 @@ export function Catalogo({ prendas, inicial, micro }: { prendas: Prenda[]; inici
   useDibujar(() => { if (frente.current) encajar(frente.current); }, [f]);
   useEffect(() => {
     const v = frente.current!; let ancho = v.clientWidth;
+    /* Un filtro elegido antes de que cargue la página queda marcado en la tablita: se aplica al llegar. */
+    const [tipo, talla, color] = [...v.querySelectorAll('select')].map((x) => x.value) as [string, string, string];
+    if (tipo !== inicial.tipo || talla !== inicial.talla || color !== inicial.color) cambiar({ tipo, talla, color });
     const ro = new ResizeObserver(() => { if (v.clientWidth !== ancho) { ancho = v.clientWidth; encajar(v); } });
     ro.observe(v); void document.fonts.ready.then(() => encajar(v));
     return () => ro.disconnect();

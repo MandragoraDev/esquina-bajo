@@ -13,11 +13,11 @@ const leer = (): ItemCarro[] => { try { const v = JSON.parse(localStorage.getIte
 export function Carro({ prendas, children }: { prendas: Prenda[]; children: ReactNode }) {
   const [items, setItems] = useState<ItemCarro[]>([]), [cliente, setCliente] = useState(''), [entrega, setEntrega] = useState<'recojo' | 'envio'>('recojo');
   const [error, setError] = useState(''), [enviado, setEnviado] = useState<Pedido | null>(null), [esperando, empezar] = useTransition();
-  const dlg = useRef<HTMLDialogElement>(null), nombre = useRef<HTMLInputElement>(null), clave = useRef(''), router = useRouter();
+  const dlg = useRef<HTMLDialogElement>(null), nombre = useRef<HTMLInputElement>(null), clave = useRef(''), ultimo = useRef<ItemCarro[]>(undefined), router = useRouter();
 
-  useEffect(() => { setItems(leer()); const f = (e: StorageEvent) => { if (e.key === LLAVE) setItems(leer()); }; addEventListener('storage', f); return () => removeEventListener('storage', f); }, []);
+  useEffect(() => { const cargar = () => setItems(ultimo.current = leer()), f = (e: StorageEvent) => { if (e.key === LLAVE) cargar(); }; cargar(); addEventListener('storage', f); return () => removeEventListener('storage', f); }, []);
   /* Cualquier cambio en el carro es otro pedido: nueva clave. */
-  const poner = (n: ItemCarro[]) => { setItems(n); clave.current = ''; setError(''); try { localStorage.setItem(LLAVE, JSON.stringify(n)); } catch { /* sin almacenamiento: vive en memoria */ } };
+  const poner = (n: ItemCarro[]) => { setItems(ultimo.current = n); clave.current = ''; setError(''); try { localStorage.setItem(LLAVE, JSON.stringify(n)); } catch { /* sin almacenamiento: vive en memoria */ } };
 
   const lineas = items.flatMap((i) => { const p = prendas.find((x) => x.id === i.prenda); return p?.colores.includes(i.color) ? [{ i, p, hay: cantidadDe(p, i.color, i.talla) }] : []; });
   const total = lineas.reduce((s, l) => s + l.p.precio * l.i.cantidad, 0), falta = lineas.some((l) => l.i.cantidad > l.hay);
@@ -25,8 +25,9 @@ export function Carro({ prendas, children }: { prendas: Prenda[]; children: Reac
   const cambiar = (x: ItemCarro, n: number) => poner(items.flatMap((i) => (i !== x ? [i] : n > 0 ? [{ ...i, cantidad: n }] : [])));
   const abrir = () => { setEnviado(null); setError(''); if (!dlg.current?.open) dlg.current?.showModal(); };
   const agregar: Ctx['agregar'] = (n) => {
-    const ya = items.find((i) => mismo(i, n.prenda, n.color, n.talla));
-    poner(ya ? items.map((i) => (i === ya ? { ...i, cantidad: i.cantidad + 1 } : i)) : [...items, { ...n, cantidad: 1 }]); abrir();
+    const base = ultimo.current ?? leer(); // un toque muy temprano no debe pisar el carro guardado
+    const ya = base.find((i) => mismo(i, n.prenda, n.color, n.talla));
+    poner(ya ? base.map((i) => (i === ya ? { ...i, cantidad: i.cantidad + 1 } : i)) : [...base, { ...n, cantidad: 1 }]); abrir();
   };
   const cerrar = () => dlg.current?.close();
   const enviar = (e: FormEvent) => {
@@ -81,5 +82,5 @@ export function Carro({ prendas, children }: { prendas: Prenda[]; children: Reac
 }
 export function Placa() {
   const { unidades, abrir } = useCarro();
-  return <button className="placa" onClick={abrir}><small>Tu pedido</small><b>{unidades}<span className="vh"> {unidades === 1 ? 'prenda' : 'prendas'}</span></b></button>;
+  return <form action={abrir} style={{ display: 'contents' }}><button className="placa"><small>Tu pedido</small><b>{unidades}<span className="vh"> {unidades === 1 ? 'prenda' : 'prendas'}</span></b></button></form>;
 }

@@ -25,7 +25,7 @@ export function Ficha({ p, inicial }: { p: Prenda; inicial: Color }) {
           {tallas.map((t) => <label key={t}><input type="radio" name="talla" checked={t === talla} disabled={!hay(t)} onChange={() => setTalla(t)} /><span>{t}</span></label>)}
         </div></fieldset>
         <p className="quedan" role="status">{aviso}</p>
-        <div className="pie"><button className="btn" disabled={!talla || quedan <= 0} onClick={() => agregar({ prenda: p.id, color, talla })}>{nada ? 'Agotada en este color' : talla ? 'Agregar al pedido' : 'Elige tu talla'}</button></div>
+        <form className="pie" action={() => agregar({ prenda: p.id, color, talla })}><button className="btn" disabled={!talla || quedan <= 0}>{nada ? 'Agotada en este color' : talla ? 'Agregar al pedido' : 'Elige tu talla'}</button></form>
         {p.historia && <section className="hist"><h2>De dónde viene</h2><p>{p.historia}</p></section>}
       </div>
     </main>
