@@ -1,2 +1,5 @@
 .playwright-mcp/
 node_modules/
+fotos/originales/
+fotos/trabajo/
+fotos/__pycache__/

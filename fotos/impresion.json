@@ -1,0 +1,176 @@
+{
+ "1": {
+  "arte": "micro",
+  "c": [
+   1045,
+   735
+  ],
+  "ancho": 550,
+  "giro": 1,
+  "colores": [
+   "negro",
+   "blanco",
+   "azul",
+   "rojo"
+  ]
+ },
+ "2": {
+  "arte": "chiru",
+  "c": [
+   825,
+   630
+  ],
+  "ancho": 570,
+  "giro": -3,
+  "pliegue": 0.9,
+  "colores": [
+   "azul",
+   "negro",
+   "blanco",
+   "verde"
+  ]
+ },
+ "3": {
+  "arte": "quirquincho",
+  "c": [
+   692,
+   600
+  ],
+  "ancho": 500,
+  "giro": -7,
+  "fuga": 0.06,
+  "tapa": [
+   {
+    "ancho": 17,
+    "linea": [
+     [
+      515,
+      88
+     ],
+     [
+      545,
+      180
+     ],
+     [
+      560,
+      300
+     ],
+     [
+      580,
+      420
+     ],
+     [
+      590,
+      500
+     ],
+     [
+      585,
+      568
+     ]
+    ]
+   },
+   {
+    "ancho": 17,
+    "linea": [
+     [
+      630,
+      78
+     ],
+     [
+      633,
+      180
+     ],
+     [
+      650,
+      300
+     ],
+     [
+      672,
+      400
+     ],
+     [
+      690,
+      490
+     ],
+     [
+      685,
+      568
+     ]
+    ]
+   }
+  ],
+  "colores": [
+   "rojo",
+   "negro",
+   "blanco",
+   "azul"
+  ]
+ },
+ "4": {
+  "arte": "corazon",
+  "c": [
+   712,
+   715
+  ],
+  "ancho": 560,
+  "giro": 1.5,
+  "colores": [
+   "blanco"
+  ]
+ },
+ "5": {
+  "arte": "diablo",
+  "c": [
+   735,
+   918
+  ],
+  "ancho": 468,
+  "giro": 7,
+  "colores": [
+   "negro",
+   "rojo",
+   "blanco"
+  ],
+  "pliegue": 0.3
+ },
+ "6": {
+  "arte": "golondrinas",
+  "c": [
+   712,
+   520
+  ],
+  "ancho": 510,
+  "giro": 1,
+  "pliegue": 0.8,
+  "colores": [
+   "gris"
+  ]
+ },
+ "7": {
+  "arte": "gorra",
+  "c": [
+   705,
+   800
+  ],
+  "ancho": 570,
+  "giro": 11,
+  "radio": 0.85,
+  "arco": -0.08,
+  "colores": [
+   "blanco"
+  ]
+ },
+ "8": {
+  "arte": "ruta",
+  "c": [
+   1190,
+   1090
+  ],
+  "ancho": 430,
+  "giro": 1,
+  "radio": 3,
+  "colores": [
+   "blanco"
+  ]
+ }
+}

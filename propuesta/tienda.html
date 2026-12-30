@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:10;background:var(--g);border-bottom:4px so
 #lista{background:var(--r)}
 .pr{display:block;width:100%;position:relative;color:inherit;background:linear-gradient(var(--r) 0 62%,var(--g) 62%)}
 .vent{display:block;padding:16px 14px 0}
-.vent canvas,.foto canvas,.foto2 canvas{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#22304f;border-radius:20px;border:9px solid #c9d3dd;outline:4px solid var(--i);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--i)}
+.vent img,.foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#22304f;border-radius:20px;border:9px solid #c9d3dd;outline:4px solid var(--i);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--i)}
 .lado{display:block;position:relative;margin-top:-54px;padding-bottom:18px;isolation:isolate}
 .lado>.fr{position:absolute;inset:30px 0 0;width:100%;height:calc(100% - 30px);z-index:-1}
 .lado .nom{display:block;padding:0 12px}.nom svg{width:100%;height:auto}
@@ -67,7 +67,7 @@ dialog{border:0;padding:0;color:inherit;background:#fff;width:min(480px,100%);ma
 dialog::backdrop{background:#1a0d18b0}.dl{padding:18px 20px 28px;display:flex;flex-direction:column;min-height:100%;border-top:10px solid var(--r)}
 .dl h2{font-size:30px;font-weight:900;font-stretch:84%;line-height:1.1}.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px}
 .it{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-top:2px solid #d5dae4;align-items:center}
-.it canvas{width:72px;height:90px;object-fit:cover;background:#22304f}
+.it img{width:72px;height:90px;object-fit:cover;background:#22304f}
 .pasos{display:flex;align-items:center;gap:4px}.pasos button{width:44px;height:44px;background:var(--gris);border-radius:6px;text-align:center;font-weight:800;font-size:20px}.pasos button:disabled{opacity:.4;cursor:not-allowed}
 .pasos b{min-width:30px;text-align:center}
 .dl input[type=text]{width:100%;height:52px;border:3px solid var(--b);padding:0 14px;margin-top:6px;background:#fff}
@@ -97,9 +97,9 @@ footer{background:var(--i);color:#fff;display:grid;grid-template-columns:1fr 1fr
  #filtro{position:sticky;top:76px;align-self:start;height:calc(100vh - 76px);display:flex;flex-direction:column;background:linear-gradient(#8fd0ee 0 58%,#5a5f68 58%)}
  .calle{flex:1;min-height:0;background:none;display:grid;place-items:end center;padding:14px 20px 0}.frente{width:min(100%,calc((100vh - 220px)*.72))}.cebra{flex:0 0 58px}
  #lista{display:grid;grid-template-columns:1fr 1fr;align-content:start}#lista .pr:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}
- #lista .pr:is(:first-child,:last-child:nth-child(even)) canvas{aspect-ratio:5/4}#lista .pr:is(:first-child,:last-child:nth-child(even)) .nom{max-width:640px}
- .pr{display:flex;flex-direction:column}.lado{flex:1}.vent{padding:22px 20px 0}.nada{grid-column:1/-1}.pr:hover .vent canvas{border-color:var(--a)}
- .fi{display:grid;grid-template-columns:1.1fr 1fr;padding:0}.foto2{padding:28px}.foto2 canvas{height:calc(100vh - 132px);min-height:600px;aspect-ratio:auto;position:sticky;top:104px}
+ #lista .pr:is(:first-child,:last-child:nth-child(even)) img{aspect-ratio:5/4;object-position:50% 38%}#lista .pr:is(:first-child,:last-child:nth-child(even)) .nom{max-width:640px}
+ .pr{display:flex;flex-direction:column}.lado{flex:1}.vent{padding:22px 20px 0}.nada{grid-column:1/-1}.pr:hover .vent img{border-color:var(--a)}
+ .fi{display:grid;grid-template-columns:1.1fr 1fr;padding:0}.foto2{padding:28px}.foto2 img{height:calc(100vh - 132px);min-height:600px;aspect-ratio:auto;position:sticky;top:104px}
  .dat{margin:0;padding:34px 40px 60px}.dat h1{margin-left:-120px}.pie{position:static;border:0;padding:18px 3px 0;max-width:430px}
  footer{grid-template-columns:200px 1fr 200px;padding:0 28px 40px;gap:40px}.creditos{grid-column:2;grid-row:1;align-self:center;text-align:center}.creditos p{margin-inline:auto}
  .pan{grid-template-columns:1.25fr 1fr;padding:34px 28px 80px;gap:48px}.pan>.full{grid-column:1/-1}.pan h1{font-size:44px}
@@ -147,15 +147,15 @@ function filtrar(anima){
  const cab=(p,c,t)=>Q([p.id,c,t])>0, r=PRENDAS.map(p=>{ if(F.tipo&&p.tipo!==F.tipo)return; const cs=p.col.filter(c=>(!F.color||c===F.color)&&TALLAS(p.tipo).some(t=>(!F.talla||t===F.talla)&&cab(p,c,t))); return cs.length&&{p,c:cs[0]}}).filter(Boolean);
  $('#cuenta').textContent=r.length===1?'1 prenda':r.length+' prendas';
  $('#limp').innerHTML=F.tipo||F.talla||F.color?'<button class="lnk" data-limpiar>Ver todo</button>':'Toca una tablita para filtrar';
- $('#lista').innerHTML=r.map(({p,c},n)=>`<button class="pr" data-prod="${p.id}" data-c="${c}" aria-label="${p.tipo} ${p.n}, ${bs(p.pre)}"><span class="vent"><canvas data-cv="${p.id}" data-c="${c}"></canvas></span><span class="lado">${franjas(n)}<span class="nom">${nombre(p)}</span><span class="inf"><span class="pz">${bs(p.pre)}</span><span class="tl">${TALLAS(p.tipo).map(t=>`<span class="${p.col.some(k=>(!F.color||k===F.color)&&cab(p,k,t))?'':'no'}">${t}</span>`).join('')}</span></span></span></button>`).join('')||`<p class="nada">No queda nada con esa combinación. Cambia la talla o el color en las tablitas del parabrisas.</p>`;
+ $('#lista').innerHTML=r.map(({p,c},n)=>`<button class="pr" data-prod="${p.id}" data-c="${c}" aria-label="${p.tipo} ${p.n}, ${bs(p.pre)}"><span class="vent"><img data-cv="${p.id}" data-c="${c}" alt="" loading="${n<3?'eager':'lazy'}"></span><span class="lado">${franjas(n)}<span class="nom">${nombre(p)}</span><span class="inf"><span class="pz">${bs(p.pre)}</span><span class="tl">${TALLAS(p.tipo).map(t=>`<span class="${p.col.some(k=>(!F.color||k===F.color)&&cab(p,k,t))?'':'no'}">${t}</span>`).join('')}</span></span></span></button>`).join('')||`<p class="nada">No queda nada con esa combinación. Cambia la talla o el color en las tablitas del parabrisas.</p>`;
  if(anima===true){const s=$('.frente');s.classList.remove('guino');s.offsetWidth;s.classList.add('guino')}
  fotos(); encajar($('#filtro'),anima===true);
 }
-function fotos(r=document){ r.querySelectorAll('canvas[data-cv]').forEach((c,i)=>{const gr=c.closest('#lista .pr:first-child,#lista .pr:last-child:nth-child(even)')&&innerWidth>=900; pintar(c,P(c.dataset.cv),c.dataset.c,gr?1.25:.8,gr?1100:c.closest('.it')?200:760)}) }
+function fotos(r=document){ r.querySelectorAll('img[data-cv]').forEach(c=>{const p=P(c.dataset.cv),gr=p.ancha&&innerWidth>=900&&c.closest('#lista .pr:first-child,#lista .pr:last-child:nth-child(even)'); c.src=foto(p,c.dataset.c,gr?'-ancha':c.closest('.it')?'-mini':'')}) }
 
 function ficha(id){
  const p=P(id); prod=p.id; if(!sel.c||!p.col.includes(sel.c))sel={c:p.col[0]}; if(TALLAS(p.tipo).length===1)sel.t='Única';
- $('#app').innerHTML=barra()+`<main class="fi"><div class="foto2 foto"><canvas role="img"></canvas></div><div class="dat"><h1><span class="vh">${p.n}</span>${nombre(p)}</h1>
+ $('#app').innerHTML=barra()+`<main class="fi"><div class="foto2 foto"><img alt=""></div><div class="dat"><h1><span class="vh">${p.n}</span>${nombre(p)}</h1>
  <p class="pz pre">${bs(p.pre)}</p><p>${p.tipo}. ${p.d}</p>
  <fieldset><legend>Color</legend><div class="ops">${p.col.map(c=>`<label><input type="radio" name="c" value="${c}" ${c===sel.c?'checked':''}><span><i style="background:${COLORES[c].h}"></i>${COLORES[c].n}</span></label>`).join('')}</div></fieldset>
  <fieldset><legend>Talla</legend><div class="ops" id="ta"></div></fieldset><p class="quedan" role="status"></p><div class="pie"><button class="btn" data-agr></button></div><section class="hist"><h2>De dónde viene</h2><p>${p.h}</p></section></div></main>`+pieP;
@@ -163,8 +163,8 @@ function ficha(id){
 }
 const enCarro=k=>carro.filter(i=>[i.p,i.c,i.t].join()===k.join()).reduce((s,i)=>s+i.q,0);
 function tallas(){
- const p=P(prod); if(sel.t&&!Q([p.id,sel.c,sel.t]))sel.t=''; $('.foto canvas').setAttribute('aria-label',`${p.tipo} ${p.n} color ${COLORES[sel.c].n}`);
- pintar($('.foto canvas'),p,sel.c,innerWidth>=900?.86:.8,1100);
+ const p=P(prod); if(sel.t&&!Q([p.id,sel.c,sel.t]))sel.t=''; $('.foto img').alt=`${p.tipo} ${p.n} color ${COLORES[sel.c].n}`;
+ $('.foto img').src=foto(p,sel.c);
  $('#ta').innerHTML=TALLAS(p.tipo).map(t=>`<label><input type="radio" name="t" value="${t}" ${sel.t===t?'checked':''} ${Q([p.id,sel.c,t])?'':'disabled'}><span>${t}</span></label>`).join(''); boton();
 }
 function boton(){const p=P(prod),k=[p.id,sel.c,sel.t],n=sel.t?Q(k)-enCarro(k):0,b=$('[data-agr]');
@@ -172,7 +172,7 @@ function boton(){const p=P(prod),k=[p.id,sel.c,sel.t],n=sel.t?Q(k)-enCarro(k):0,
  b.disabled=!sel.t||n<=0; b.textContent=sel.t?'Agregar al pedido':'Elige tu talla'}
 
 function abrePed(){
- const d=$('#dlg'), T=tot(carro); d.innerHTML=`<div class="dl"><div class="cab"><h2 id="dt">Tu pedido</h2><button class="lnk" data-cerrar>Cerrar</button></div>`+(carro.length?carro.map((i,n)=>`<div class="it"><canvas data-cv="${i.p}" data-c="${i.c}"></canvas><div><b>${P(i.p).n}</b><br>${COLORES[i.c].n}, talla ${i.t.toLowerCase()==='única'?'única':i.t}<br>${bs(P(i.p).pre*i.q)}</div><div class="pasos"><button data-q="${n},-1" aria-label="Quitar una">−</button><b>${i.q}</b><button data-q="${n},1" aria-label="Agregar una" ${i.q>=Q([i.p,i.c,i.t])?'disabled':''}>+</button></div></div>`).join('')+
+ const d=$('#dlg'), T=tot(carro); d.innerHTML=`<div class="dl"><div class="cab"><h2 id="dt">Tu pedido</h2><button class="lnk" data-cerrar>Cerrar</button></div>`+(carro.length?carro.map((i,n)=>`<div class="it"><img data-cv="${i.p}" data-c="${i.c}" alt=""><div><b>${P(i.p).n}</b><br>${COLORES[i.c].n}, talla ${i.t.toLowerCase()==='única'?'única':i.t}<br>${bs(P(i.p).pre*i.q)}</div><div class="pasos"><button data-q="${n},-1" aria-label="Quitar una">−</button><b>${i.q}</b><button data-q="${n},1" aria-label="Agregar una" ${i.q>=Q([i.p,i.c,i.t])?'disabled':''}>+</button></div></div>`).join('')+
  `<label class="cam">Tu nombre<input type="text" id="nom" autocomplete="given-name" value="${esc(sel.nom||'')}"></label><fieldset><legend>Entrega</legend><div class="ops">${['Recojo','Envío'].map((m,i)=>`<label><input type="radio" name="m" value="${m}" ${i?'':'checked'}><span>${m==='Recojo'?'Paso a recoger':'Envío a domicilio'}</span></label>`).join('')}</div></fieldset><div class="tot"><span>Total</span><span>${bs(T)}</span></div><button class="btn" data-enviar>Enviar pedido por WhatsApp</button><p class="nota">Pagas después, con el QR que te mandan por WhatsApp.</p>`:`<p>Todavía no elegiste nada.</p><br><button class="btn sec" data-cerrar>Ver las prendas</button>`)+`</div>`;
  if(!d.open)d.showModal(); fotos(d);
 }

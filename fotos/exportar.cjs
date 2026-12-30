@@ -1,0 +1,5 @@
+// Pasa las fotos terminadas a WebP para la tienda: normal 4:5, mini para el pedido y ancha 5:4 para las destacadas
+const s=require('E:/Proyectos/Portfolio/node_modules/sharp'),fs=require('fs'),D='../propuesta/fotos/';
+const C={1:[430,30,1200,1500],2:[240,0,1160,1450],3:[90,0,1240,1550],4:[130,0,1160,1450],5:[130,150,1160,1450],6:[160,0,1120,1400],7:[40,90,1360,1700],8:[650,330,1080,1350]},A={1:[200,60,1480,1184],8:[420,420,1500,1200]};
+fs.mkdirSync(D,{recursive:true});(async()=>{let t=0;await Promise.all(fs.readdirSync('trabajo').filter(f=>/^f\d-\w+\.png$/.test(f)).map(async f=>{const n=f.slice(1,-4),k=n[0],r=c=>{const i=s('trabajo/'+f);return c?i.extract({left:c[0],top:c[1],width:c[2],height:c[3]}):i};
+const g=async(c,w,h,v)=>{const z=(await r(c).resize(w,h).webp({quality:84,smartSubsample:true}).toFile(D+n+v+'.webp')).size;t+=z};await g(C[k],1080,1350,'');await g(C[k],160,200,'-mini');if(A[k])await g(A[k],1400,1120,'-ancha')}));console.log(fs.readdirSync(D).length,'archivos',(t/1e6).toFixed(1)+' MB')})()

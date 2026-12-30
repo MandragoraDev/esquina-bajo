@@ -1,0 +1,2 @@
+// node zoom.cjs salida foto:x,y,w,h ... recortes al 100% o ampliados a 700 px
+const s=require('E:/Proyectos/Portfolio/node_modules/sharp');(async()=>{const[o,...a]=process.argv.slice(2),c=[];let i=0;for(const q of a){const[f,r]=q.split(':'),[x,y,w,h]=r.split(',').map(Number);c.push({input:await s(f).extract({left:x,top:y,width:w,height:h}).resize(700,700,{fit:'contain'}).toBuffer(),left:(i%3)*700,top:(i/3|0)*700});i++}await s({create:{width:Math.min(3,i)*700,height:Math.ceil(i/3)*700,channels:3,background:'#888'}}).composite(c).jpeg({quality:90}).toFile(o)})()
